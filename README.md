@@ -1,0 +1,39 @@
+# Mervi Event Complex — Website (React + Vite)
+
+Premium cinematic website for **Mervi Event Complex, Talagang**: hall film, interactive 3D hall tour (three.js), scroll animations, full menu with "build your menu", WhatsApp booking form and Google Map.
+
+## Run locally
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+## Build
+```bash
+npm run build      # output in /dist
+```
+
+## Deploy — Netlify (easiest)
+**Option A – drag & drop:** run `npm run build`, open https://app.netlify.com/drop and drag the `dist` folder in.
+**Option B – from GitHub:** push this folder to a GitHub repo → Netlify → *Add new site → Import from Git*. `netlify.toml` already sets build command `npm run build` and publish folder `dist`.
+
+## Deploy — Vercel
+Push to GitHub → https://vercel.com/new → import the repo → Deploy. `vercel.json` is already configured (Vite, output `dist`).
+
+## Editing content
+Everything (phone numbers, menu, services, occasions, gallery, 3D hotspots) lives in **`src/data/content.js`**.
+Images and the hall video are in **`public/img`** and **`public/video`** — replace files with the same names to update them.
+
+## Structure
+```
+src/
+  App.jsx                 page layout & shared state (selected menu items)
+  styles.css              all styling
+  data/content.js         all text, menu, contacts
+  hooks/                  useReveal (scroll animations), useReducedMotion
+  components/
+    Loader, Navbar, Hero, Marquee, About, Stage, Occasions (pinned scroll),
+    Walkthrough (hall film), Tour3D (three.js), Gallery, Menu, Quote,
+    Services (+ booking steps), Location (Google Map), Booking (WhatsApp form),
+    Footer, Floating (WhatsApp / mobile call bar), Lightbox, Icons
+```
