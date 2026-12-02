@@ -18,8 +18,8 @@ export const CONTACT = {
 export const NAV = [
   ['home', 'Home'],
   ['hall', 'The Hall'],
-  ['walkthrough', 'Film'],
-  ['tour', '3D Tour'],
+  ['walkthrough', 'Films'],
+  ['gallery', 'Gallery'],
   ['menu', 'Menu'],
   ['services', 'Services'],
   ['location', 'Location'],
@@ -29,11 +29,11 @@ export const NAV = [
 export const EVENTS = ['Wedding', 'Mehndi', 'Baraat', 'Walima', 'Special Event'];
 
 export const OCCASIONS = [
-  { n: 'I', title: 'Weddings', text: 'The grand celebration — a full hall, a glowing stage and a banquet for every guest.', img: 'img/hall-interior.jpg', pos: '70% 50%' },
-  { n: 'II', title: 'Mehndi', text: 'Colour, music and dholki nights, with our dedicated Mehndi Special menu.', img: 'img/bridal-stage.jpg', pos: '50% 50%' },
+  { n: 'I', title: 'Weddings', text: 'The grand celebration — a full hall, a glowing stage and a banquet for every guest.', img: 'img/stage-red-white.jpg', pos: '50% 50%' },
+  { n: 'II', title: 'Mehndi', text: 'Colour, music and dholki nights, with our dedicated Mehndi Special menu.', img: 'img/stage-pink-floral.jpg', pos: '50% 50%' },
   { n: 'III', title: 'Baraat', text: 'A lit-up entrance and spacious parking to welcome the baraat in style.', img: 'img/exterior-night.jpg', pos: '55% 50%' },
-  { n: 'IV', title: 'Walima', text: 'Graceful seating and a refined banquet for a warm, elegant reception.', img: 'img/hall-panorama.jpg', pos: '30% 50%' },
-  { n: 'V', title: 'Special Events', text: 'Engagements, birthdays, family gatherings and corporate dinners.', img: 'img/walkthrough-poster.jpg', pos: '50% 40%' }
+  { n: 'IV', title: 'Walima', text: 'Graceful seating and a refined banquet for a warm, elegant reception.', img: 'img/hall-chandeliers.jpg', pos: '40% 50%' },
+  { n: 'V', title: 'Special Events', text: 'Engagements, birthdays, family gatherings and corporate dinners.', img: 'img/hall-wide-lounge.jpg', pos: '60% 50%' }
 ];
 
 export const MENUS = [
@@ -80,10 +80,43 @@ export const SPOTS = [
   { k: 'Floral Décor', u: 0.92, v: 0.5, t: 'Floral Décor', d: 'Fresh flower towers and table centrepieces — styled to match your colours and theme.' }
 ];
 
+export const GALLERY_CATS = ['All', 'Exterior', 'Lobby', 'Hall', 'Stage', 'Dining & Lounge'];
+
 export const GALLERY = [
-  { src: 'img/bridal-stage.jpg', alt: 'Bridal stage with white lattice arches and pink and white floral décor', cap: 'The bridal stage', cls: 'wide' },
-  { src: 'img/hall-interior.jpg', alt: 'Banquet seating under crystal chandeliers', cap: 'The banquet floor', cls: 'tall' },
-  { src: 'img/exterior-night.jpg', alt: 'Mervi Event Complex exterior lit at night', cap: 'The entrance by night', cls: '' },
-  { src: 'img/hall-panorama.jpg', alt: 'Wide view of the hall with gold-carved walls', cap: 'Gold-carved interiors', cls: '' },
-  { src: 'img/walkthrough-poster.jpg', alt: 'Mirror aisle leading to the floral bridal stage', cap: 'The mirror aisle', cls: '' }
+  { src: 'img/exterior-night.jpg', cat: 'Exterior', cap: 'The complex by night', alt: 'Mervi Event Complex facade lit in gold at night' },
+  { src: 'img/exterior-day.jpg', cat: 'Exterior', cap: 'Forecourt & parking', alt: 'Mervi Event Complex building and paved forecourt in daylight' },
+  { src: 'img/lobby-grand.jpg', cat: 'Lobby', cap: 'The grand lobby', alt: 'Double-height lobby with crystal chandelier, gold-panelled walls and spiral staircase' },
+  { src: 'img/hall-doors-wide.jpg', cat: 'Lobby', cap: 'Carved entrance doors', alt: 'Carved wooden hall doors with stained glass inside the gold-carved hall' },
+  { src: 'img/hall-chandeliers.jpg', cat: 'Hall', cap: 'Chandeliers & silk ceiling', alt: 'Main hall with floral ring chandeliers, draped silk ceiling and banquet seating' },
+  { src: 'img/hall-wide-lounge.jpg', cat: 'Hall', cap: 'The main hall', alt: 'Wide view of the main hall with lounge sofas, banquet tables and stage' },
+  { src: 'img/hall-entrance-doors.jpg', cat: 'Hall', cap: 'Gold-carved walls', alt: 'Gold and ivory carved arches along the hall wall with black velvet seating' },
+  { src: 'img/hall-interior.jpg', cat: 'Hall', cap: 'Lit for the evening', alt: 'Banquet seating under crystal chandeliers' },
+  { src: 'img/mirror-aisle.jpg', cat: 'Stage', cap: 'The mirror aisle', alt: 'Black marble mirror aisle leading to the floral stage beneath a ring chandelier', tall: true },
+  { src: 'img/stage-red-white.jpg', cat: 'Stage', cap: 'Red & white rose stage', alt: 'Bridal stage with mirrored lattice arches and red and white roses' },
+  { src: 'img/stage-pink-floral.jpg', cat: 'Stage', cap: 'Pink floral stage', alt: 'Bridal stage with pink and white floral frame and gold carved sofas' },
+  { src: 'img/bridal-stage.jpg', cat: 'Stage', cap: 'Lattice arch stage', alt: 'Bridal stage with white lattice arches and pink and white floral décor' },
+  { src: 'img/table-centrepiece.jpg', cat: 'Dining & Lounge', cap: 'Banquet table', alt: 'Black marble banquet table with gold base, ivory chairs and floral centrepiece', tall: true },
+  { src: 'img/lounge-sofas.jpg', cat: 'Dining & Lounge', cap: 'Family lounge seating', alt: 'Gold-framed ivory sofas around a marble coffee table' }
+];
+
+export const REELS = [
+  { src: 'video/hall-pan.mp4', poster: 'img/poster-hall-pan.jpg', title: 'The main hall' },
+  { src: 'video/chandeliers.mp4', poster: 'img/poster-chandeliers.jpg', title: 'Chandeliers' },
+  { src: 'video/vip-table.mp4', poster: 'img/poster-vip-table.jpg', title: 'VIP round table' },
+  { src: 'video/lobby-walk.mp4', poster: 'img/poster-lobby-walk.jpg', title: 'The grand lobby' },
+  { src: 'video/hall-floor.mp4', poster: 'img/poster-hall-floor.jpg', title: 'Mirror aisle' },
+  { src: 'video/lobby-wide.mp4', poster: 'img/poster-lobby-wide.jpg', title: 'Lobby entrance', wide: true }
+];
+
+/* Stops of the full-screen 3D walkthrough (explore.html), in walking order. */
+export const STATIONS = [
+  { img: 'exterior-day', title: 'Arrival', sub: 'The forecourt', text: 'A wide paved forecourt with space for cars and the baraat, and a white lattice arch welcoming guests at the entrance.' },
+  { img: 'lobby-grand', title: 'The Grand Lobby', sub: 'Entrance', text: 'A double-height lobby with gold-panelled walls, a crystal chandelier, a sweeping staircase and a floral welcome at the hall doors.' },
+  { img: 'hall-doors-wide', title: 'Through the Doors', sub: 'Into the hall', text: 'Hand-carved wooden doors with stained glass open onto a black-and-white marble entrance path.' },
+  { img: 'hall-entrance-doors', title: 'Gold-Carved Walls', sub: 'The hall', text: 'Every wall is sculpted with gilded arches and scrollwork, lit by a line of spotlights beneath a draped silk ceiling.' },
+  { img: 'hall-chandeliers', title: 'The Main Hall', sub: 'Chandeliers', text: 'Floral ring chandeliers and tiered crystal lights glow over ivory and black velvet banquet seating.' },
+  { img: 'hall-wide-lounge', title: 'Banquet & Lounge', sub: 'Seating', text: 'Gold-framed glass tables for families, with lounge sofas set close to the stage for honoured guests.' },
+  { img: 'stage-red-white', title: 'The Bridal Stage', sub: 'Red & white roses', text: 'Mirrored lattice arches, a wall of red and white roses and a crystal canopy frame the couple.' },
+  { img: 'stage-pink-floral', title: 'Pink Floral Stage', sub: 'Stage themes', text: 'Stage colours and flowers are styled to your theme — pink and white blooms with gold carved sofas.' },
+  { img: 'lounge-sofas', title: 'Family Lounge', sub: 'Comfort', text: 'Carved ivory-and-gold sofas around a marble table — a comfortable corner for elders and VIP guests.' }
 ];

@@ -4,11 +4,11 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import About from './components/About';
+import Ring3D from './components/Ring3D';
 import Stage from './components/Stage';
 import Occasions from './components/Occasions';
 import Walkthrough from './components/Walkthrough';
-// The 3D tour loads three.js separately so the first screen appears faster
-const Tour3D = lazy(() => import('./components/Tour3D'));
+import Reels from './components/Reels';
 import Gallery from './components/Gallery';
 import Menu from './components/Menu';
 import Quote from './components/Quote';
@@ -20,11 +20,14 @@ import Floating from './components/Floating';
 import Lightbox from './components/Lightbox';
 import useReveal from './hooks/useReveal';
 
+// The panorama loads three.js separately so the first screen appears faster
+const Tour3D = lazy(() => import('./components/Tour3D'));
+
 export default function App() {
   const [ready, setReady] = useState(false);
   const [picked, setPicked] = useState(() => new Set());
   const [menuIndex, setMenuIndex] = useState(0);
-  const [lb, setLb] = useState(null);
+  const [box, setBox] = useState(null);
   useReveal();
 
   const onReady = useCallback(() => setReady(true), []);
@@ -38,7 +41,7 @@ export default function App() {
     setMenuIndex(i);
     document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
   };
-  const openImg = (src, alt) => setLb({ src, alt });
+  const open = (items, i = 0) => setBox({ items, i });
 
   return (
     <>
@@ -48,15 +51,17 @@ export default function App() {
         <Hero ready={ready} />
         <Marquee />
         <About />
+        <Ring3D />
         <Stage />
         <Occasions />
         <Walkthrough />
+        <Reels onOpen={open} />
         <Suspense fallback={<section id="tour" className="band tour" style={{ minHeight: '80vh' }} />}>
           <Tour3D />
         </Suspense>
-        <Gallery onOpen={openImg} />
+        <Gallery onOpen={open} />
         <Menu picked={picked} onToggle={toggle} onChooseMenu={chooseMenu}
-          onOpenCard={() => openImg('img/menu-card.jpg', 'Mervi Event Complex official menu card')} />
+          onOpenCard={() => open([{ type: 'img', src: 'img/menu-card.jpg', alt: 'Mervi Event Complex official menu card', cap: 'Official menu card' }])} />
         <Quote />
         <Services />
         <Location />
@@ -64,7 +69,7 @@ export default function App() {
       </main>
       <Footer />
       <Floating />
-      <Lightbox img={lb} onClose={() => setLb(null)} />
+      <Lightbox box={box} setBox={setBox} />
     </>
   );
 }

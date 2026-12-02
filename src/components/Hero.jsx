@@ -19,6 +19,23 @@ export default function Hero({ ready }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [rm]);
 
+  // 3D depth: background, dust and title move in different layers with the cursor
+  useEffect(() => {
+    if (rm) return;
+    const h = bg.current?.parentElement;
+    let raf, tx = 0, ty = 0, x = 0, y = 0;
+    const move = (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; };
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      x += (tx - x) * 0.06; y += (ty - y) * 0.06;
+      h.style.setProperty('--mx', x.toFixed(4));
+      h.style.setProperty('--my', y.toFixed(4));
+    };
+    window.addEventListener('pointermove', move);
+    loop();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', move); };
+  }, [rm]);
+
   // gold dust particles
   useEffect(() => {
     if (rm) return;
@@ -61,7 +78,7 @@ export default function Hero({ ready }) {
       <canvas className="dust" ref={cv} />
       <div className="hin">
         <p className="addr">Rawalpindi Road, Near ADC<br />Talagang, Pakistan</p>
-        <div>
+        <div className="hlayer">
           <p className="hpre">Wedding &amp; Event Venue · Talagang</p>
           <h1 className="hname" aria-label="Mervi">
             {'Mervi'.split('').map((ch, i) => (
@@ -78,7 +95,7 @@ export default function Hero({ ready }) {
               Your perfect venue for every special occasion — an elegant hall, premium services and professional management, all under one roof in Talagang.
               <div className="hbtns">
                 <a className="btn solid" href="#book">Check Availability</a>
-                <a className="btn" href="#walkthrough">Watch the Hall Film</a>
+                <a className="btn" href="explore.html">Enter 3D Walkthrough</a>
               </div>
             </div>
             <div className="glass r">

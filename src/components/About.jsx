@@ -22,7 +22,7 @@ export default function About() {
     <section id="hall" className="band">
       <div className="wrap about">
         <div className="frame rv">
-          <img ref={img} src="img/hall-interior.jpg" alt="Mervi hall interior with crystal chandeliers, gold-carved walls and banquet seating" loading="lazy" />
+          <img ref={img} src="img/hall-chandeliers.jpg" alt="Mervi hall interior with crystal chandeliers, gold-carved walls and banquet seating" loading="lazy" />
         </div>
         <div>
           <p className="kick rv">The Hall</p>

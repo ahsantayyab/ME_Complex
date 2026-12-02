@@ -54,7 +54,7 @@ export default function Walkthrough() {
             <a className="btn solid" href={`https://wa.me/${CONTACT.managerWhatsApp}?text=${encodeURIComponent('Assalam-o-Alaikum! I watched the Mervi hall film and would like to visit the hall.')}`} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon /> Book a hall visit
             </a>
-            <a className="btn" href="#tour">Explore in 3D</a>
+            <a className="btn" href="explore.html">Explore in 3D</a>
           </div>
         </div>
         <div className="phone rv d1">

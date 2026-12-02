@@ -168,8 +168,8 @@ export default function Tour3D() {
       <div className="wrap">
         <div className="tourhead">
           <div>
-            <p className="kick rv">Explore the hall</p>
-            <h2 className="rv d1">Step inside — in 3D</h2>
+            <p className="kick rv">Panorama</p>
+            <h2 className="rv d1">Look around the hall</h2>
           </div>
           <p className="lead rv d2">Drag to look around the hall. Tap the gold points to discover the stage, chandeliers, dining and more.</p>
         </div>
@@ -193,6 +193,7 @@ export default function Tour3D() {
             <button key={s.k} className={active === i ? 'on' : ''} onClick={() => focus(i)}>{i + 1}. {s.k}</button>
           ))}
           <button className={active === -1 ? 'on' : ''} onClick={() => focus(-1)}>Full view</button>
+          <a className="tnav3d" href="explore.html">Open the full 3D walkthrough →</a>
         </div>
       </div>
     </section>

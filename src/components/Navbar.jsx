@@ -43,6 +43,7 @@ export default function Navbar() {
               <a href={`#${id}`} className={active === id ? 'on' : ''}>{label}</a>
             </li>
           ))}
+          <li><a href="explore.html" className="l3d">3D Walkthrough</a></li>
         </ul>
         <a className="btn navcta" href="#book">Book Your Date</a>
         <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

@@ -13,7 +13,7 @@ export default function Footer() {
             <a href={`tel:${CONTACT.managerTel}`}>Manager: {CONTACT.managerDisplay}</a>
             <a href={`tel:${CONTACT.officeTel}`}>Office: {CONTACT.officeDisplay}</a>
             <a href={CONTACT.tiktok} target="_blank" rel="noopener noreferrer">TikTok {CONTACT.tiktokHandle}</a></div>
-          <div><b>Explore</b><a href="#hall">The Hall</a><a href="#walkthrough">Hall Film</a><a href="#tour">3D Tour</a><a href="#menu">Menu</a><a href="#book">Book a Date</a></div>
+          <div><b>Explore</b><a href="#hall">The Hall</a><a href="#walkthrough">Hall Film</a><a href="explore.html">3D Walkthrough</a><a href="#gallery">Gallery</a><a href="#menu">Menu</a><a href="#book">Book a Date</a></div>
         </div>
         <div className="copy">
           <span>© {new Date().getFullYear()} Mervi Event Complex, Talagang. All rights reserved.</span>
